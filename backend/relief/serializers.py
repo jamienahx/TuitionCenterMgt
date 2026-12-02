@@ -73,6 +73,30 @@ class ReliefTeacherSerializer (serializers.ModelSerializer):
 
         return value
 
+    def validate_availability(self,value):
+
+        for item in value:
+
+            if not item.get("day_of_week"):
+
+                raise serializers.ValidationError(
+                    f"Day of week not specified"
+                    )
+            
+            if not item.get("start_time"):
+
+                raise serializers.ValidationError(
+                    f"Start time not specified"
+                    )
+            
+            if not item.get("end_time"):
+
+                raise serializers.ValidationError(
+                    f"end time not specified"
+                    )
+        return value
+
+
     def to_representation(self, instance) :
         data = super().to_representation(instance)
         data["subjects"] = list(instance.subjects.values_list("name", flat = True))
