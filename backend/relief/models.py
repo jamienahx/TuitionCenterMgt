@@ -5,18 +5,6 @@ from django.db import models
 class ReliefTeacher(models.Model):
     name = models.CharField(max_length=255)
     contact_number = models.CharField(max_length=50)
-
-    subjects = models.ManyToManyField(
-        "Subject",
-        related_name="relief_teachers",
-        blank=True,
-    )
-
-    levels = models.ManyToManyField(
-         "Level",
-        related_name = "relief_teachers",
-        blank = True,
-        )
     
 
 class Subject(models.Model):

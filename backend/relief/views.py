@@ -12,9 +12,10 @@ def get_teachers(request):
 
     #select * from ReliefTeacher
     teachers = ReliefTeacher.objects.prefetch_related(
-        "subjects",
-        "levels",
-        "availability"
+        "availability",
+        "teaching_levels__level",
+        "teaching_levels__subjects"
+
     ) #select teachers and their related subject, levels & availability
     
     serializer = ReliefTeacherSerializer(
