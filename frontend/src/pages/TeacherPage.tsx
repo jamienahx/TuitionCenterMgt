@@ -7,13 +7,17 @@ interface Availability {
     end_time: string;
 }
 
+interface TeachingLevel {
+    level: string;
+    subjects: string[];
+}
+
 interface Teacher {
     id: number;
     name: string;
     contact_number: string;
-    subjects: string[];
-    levels: string[];
     availability: Availability[];
+    teaching_levels: TeachingLevel[];
 }
 
 
@@ -23,8 +27,7 @@ const TeacherPage = () => {
 
     //during the initial render the interface may be null bc it hasnt connected to the BE yet. Once the teacher object is retrieved it will render the teacher object with its attributes defined in the interface
     const [teacher, setTeacher] = useState<Teacher | null>(null);
-    const [subjectsInput, setSubjectsInput] = useState("");
-    const [levelsInput, setLevelsInput] = useState("");
+
      
     useEffect (() => {
         fetch("http://127.0.0.1:8000/api/teachers/")
@@ -39,8 +42,7 @@ const TeacherPage = () => {
                 (item) => item.id=== Number(teacherId)         );
 
         setTeacher(selectedTeacher ?? null);
-        setSubjectsInput(selectedTeacher?.subjects.join(", ") ?? "")
-        setLevelsInput(selectedTeacher?.levels.join(", ") ?? "")
+        
 
         })
         .catch((error) => {
@@ -52,11 +54,6 @@ const TeacherPage = () => {
 
             if(!teacher) return;
 
-            const updatedTeacher = {
-                ...teacher,
-                subjects: subjectsInput.split(",").map((subject)=> subject.trim()).filter(Boolean),
-                levels: levelsInput.split(",").map((level) => level.trim()).filter(Boolean)
-            }
         
 
         const response = await fetch (
@@ -66,7 +63,7 @@ const TeacherPage = () => {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify(updatedTeacher)
+                body: JSON.stringify(teacher)
             }
         );
         
@@ -111,26 +108,18 @@ const TeacherPage = () => {
             }
             className="w-full border border-gray-300 rounded px-3 py-2"/>
             </div>
-
-            <div className="mb-4">
-                <label className="block font-medium mb-2">Subjects</label>
-            <input type="text"
-                    value={subjectsInput}
-                    onChange={(e)=> setSubjectsInput(e.target.value)}
-                       
             
-            className="w-full border border-gray-300 rounded px-3 py-2"/>
-            </div>
+        <div className="mb-4">
+            <label className="block font-medium mb-2">Teaching Levels & Subjects</label>
+            {teacher.teaching_levels.map((slot, index)=> (
+                <div key={index} className="mb-4">
+                    <div key = {index}>{slot.level}: {slot.subjects.join(", ")}</div>
+                </div>
+            ))}
 
-            <div className="mb-4">
-                <label className="block font-medium mb-2">Levels</label>
-            <input type="text"
-                    value= {levelsInput}
-                    onChange={(e)=>
-                        setLevelsInput(e.target.value)
-            }
-            className="w-full border border-gray-300 rounded px-3 py-2"/>
-            </div>
+            
+        </div>
+        
 
             <div className="mb-4">
                 <label className="block font-medium mb-2">Availability (Day, Start Time, End Time)</label>

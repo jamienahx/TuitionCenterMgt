@@ -9,13 +9,17 @@ interface Availability {
   end_time: string;
 }
 
+interface TeachingLevel {
+  level: string;
+  subjects: string[];
+}
+
 interface Teacher {
   id: number;
   name: string;
   contact_number:string;
-  subjects: string[];
-  levels: string[];
   availability: Availability[];
+  teaching_levels: TeachingLevel[];
 }
 const App = () => {
 
@@ -72,8 +76,7 @@ const App = () => {
     <tr>
     <th className="border border-gray-300 px-4 py-3 text-left">Name</th>
     <th className="border border-gray-300 px-4 py-3 text-left">Contact Number</th>
-    <th className="border border-gray-300 px-4 py-3 text-left">Subjects</th>
-    <th className="border border-gray-300 px-4 py-3 text-left">Levels</th>
+    <th className="border border-gray-300 px-4 py-3 text-left">Teaching Levels and Subjects</th>
     <th className="border border-gray-300 px-4 py-3 text-left">Day of Week</th>
     <th className="border border-gray-300 px-4 py-3 text-left">Start Time</th>
     <th className="border border-gray-300 px-4 py-3 text-left">End Time</th>
@@ -89,19 +92,13 @@ const App = () => {
     <td>{teacher.name}</td>
     <td>{teacher.contact_number}</td>
     <td>
-      {teacher.subjects.map((subject)=>(
-        <p key = {subject}>{subject}/</p>
+      {teacher.teaching_levels.map((slot, index)=>(
+         <div key = {index}>{slot.level}: {slot.subjects.join(", ")}</div>
+
           )
         )
       }
       </td>
-      <td>
-      {teacher.levels.map((level)=>(
-        <p key = {level}>{level}/</p>
-          )
-        )
-      }
-    </td>
     
     <td>
       {teacher.availability.map((slot,index) => (
